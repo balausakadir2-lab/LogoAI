@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LogoAI — ИИ-студия брендинга и логотипов</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Playfair+Display:wght@700&family=Space+Grotesk:wght@500;700&family=Pacifico&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Верхняя навигационная панель -->
+  <header class="navbar">
+    <a href="#" class="brand">Logo<span>AI</span></a>
+
+    <nav class="nav-links">
+      <a href="#gallery" data-i18n="navExamples">Примеры</a>
+      <a href="#generator" data-i18n="navGenerator">Конструктор</a>
+      <a href="#mockups" data-i18n="navMockups">Мокапы</a>
+      <a href="#pricing" data-i18n="navPricing">Тарифы</a>
+    </nav>
+
+    <div class="nav-actions">
+      <!-- Кнопка Избранное -->
+      <button class="fav-toggle" id="openFavBtn" type="button" aria-label="Избранное">
+        <span class="heart-icon">♥</span>
+        <span class="fav-label" data-i18n="navFavorites">Избранное</span>
+        <span class="fav-badge" id="favCount">0</span>
+      </button>
+
+      <!-- Переключатель 3 языков -->
+      <div class="lang-switcher" role="group" aria-label="Выбор языка">
+        <button type="button" class="lang-btn" data-lang="kk">ҚАЗ</button>
+        <button type="button" class="lang-btn active" data-lang="ru">РУС</button>
+        <button type="button" class="lang-btn" data-lang="en">ENG</button>
+      </div>
+
+      <a href="#generator" class="btn btn-sm" data-i18n="navStart">Создать</a>
+    </div>
+  </header>
+
+  <!-- Главный экран -->
+  <section class="hero">
+    <div class="badge" data-i18n="heroBadge">✨ ИИ-арт-директор для вашего бизнеса</div>
+    <h1 data-i18n-html="heroTitle">Фирменный логотип<br><span>и концепция за 10 секунд</span></h1>
+    <p data-i18n="heroSubtitle">Ответьте на 4 коротких вопроса — нейросеть разработает уникальные векторные логотипы, объяснит идею дизайна и покажет их на носителях.</p>
+    <div class="hero-cta">
+      <a href="#generator" class="btn" data-i18n="heroBtn">Запустить квиз-генератор</a>
+      <a href="#gallery" class="btn btn-ghost" data-i18n="heroBtnSecondary">Смотреть работы</a>
+    </div>
+  </section>
+
+  <!-- Бегущие ряды примеров -->
+  <section class="marquee" id="gallery">
+    <div class="row to-right"><div class="track" id="row1"></div></div>
+    <div class="row to-left"><div class="track" id="row2"></div></div>
+    <div class="row to-right"><div class="track" id="row3"></div></div>
+  </section>
+
+  <!-- Пошаговый Квиз вместо формы -->
+  <section class="generator" id="generator">
+    <div class="section-head">
+      <h2 data-i18n="quizHeading">Создайте логотип шаг за шагом</h2>
+      <p data-i18n="quizSubheading">Заполните бриф, как в дизайн-студии — ИИ подберёт метафору, шрифт и палитру.</p>
+    </div>
+
+    <div class="quiz-card">
+      <!-- Прогресс-бар -->
+      <div class="quiz-progress">
+        <div class="quiz-steps-info">
+          <span id="stepCounter">Шаг 1 из 5</span>
+          <span id="stepPercent">20%</span>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width: 25%"></div></div>
+      </div>
+
+      <form id="quizForm">
+        <!-- Шаг 1: Название и слоган -->
+        <div class="quiz-step active" data-step="1">
+          <h3 data-i18n="step1Title">1. Как называется ваш бренд?</h3>
+          <p class="step-desc" data-i18n="step1Desc">Введите название компании и, при желании, короткий слоган.</p>
+          <div class="input-group">
+            <label for="bizName" data-i18n="labelName">Название компании *</label>
+            <input id="bizName" type="text" placeholder="Например: Nomada Coffee или Qazaq Tech" maxlength="26" required>
+          </div>
+          <div class="input-group">
+            <label for="bizTagline" data-i18n="labelTagline">Слоган (необязательно)</label>
+            <input id="bizTagline" type="text" placeholder="Например: Вкус горного утра" maxlength="36">
+          </div>
+        </div>
+
+        <!-- Шаг 2: Сфера бизнеса -->
+        <div class="quiz-step" data-step="2">
+          <h3 data-i18n="step2Title">2. Выберите сферу деятельности</h3>
+          <p class="step-desc" data-i18n="step2Desc">Это поможет ИИ найти точные визуальные образы и символы.</p>
+          <div class="option-grid" id="industryGrid">
+            <button type="button" class="option-tile selected" data-value="food">
+              <span class="tile-icon">☕</span>
+              <span class="tile-title" data-i18n="indFood">Еда и кафе</span>
+            </button>
+            <button type="button" class="option-tile" data-value="tech">
+              <span class="tile-icon">⚡</span>
+              <span class="tile-title" data-i18n="indTech">IT и стартапы</span>
+            </button>
+            <button type="button" class="option-tile" data-value="beauty">
+              <span class="tile-icon">✨</span>
+              <span class="tile-title" data-i18n="indBeauty">Красота и спа</span>
+            </button>
+            <button type="button" class="option-tile" data-value="sport">
+              <span class="tile-icon">🏔️</span>
+              <span class="tile-title" data-i18n="indSport">Спорт и фитнес</span>
+            </button>
+            <button type="button" class="option-tile" data-value="nature">
+              <span class="tile-icon">🌿</span>
+              <span class="tile-title" data-i18n="indNature">Эко и природа</span>
+            </button>
+            <button type="button" class="option-tile" data-value="finance">
+              <span class="tile-icon">💎</span>
+              <span class="tile-title" data-i18n="indFinance">Финансы и консалтинг</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Шаг 3: Характер и стиль -->
+        <div class="quiz-step" data-step="3">
+          <h3 data-i18n="step3Title">3. Какой характер у вашего бренда?</h3>
+          <p class="step-desc" data-i18n="step3Desc">Выберите визуальное настроение будущего логотипа.</p>
+          <div class="option-grid cols-2" id="styleGrid">
+            <button type="button" class="option-tile selected" data-value="minimal">
+              <span class="tile-icon">◻️</span>
+              <span class="tile-title" data-i18n="styleMinimal">Минимализм</span>
+              <span class="tile-sub" data-i18n="styleMinimalDesc">Чистые линии, воздух, ничего лишнего</span>
+            </button>
+            <button type="button" class="option-tile" data-value="bright">
+              <span class="tile-icon">🔥</span>
+              <span class="tile-title" data-i18n="styleBright">Яркий и смелый</span>
+              <span class="tile-sub" data-i18n="styleBrightDesc">Энергия, контраст и запоминаемость</span>
+            </button>
+            <button type="button" class="option-tile" data-value="elegant">
+              <span class="tile-icon">👑</span>
+              <span class="tile-title" data-i18n="styleElegant">Премиум и эстетика</span>
+              <span class="tile-sub" data-i18n="styleElegantDesc">Утончённые формы и статусность</span>
+            </button>
+            <button type="button" class="option-tile" data-value="tech">
+              <span class="tile-icon">🚀</span>
+              <span class="tile-title" data-i18n="styleTech">Технологичный</span>
+              <span class="tile-sub" data-i18n="styleTechDesc">Геометрия, градиенты и инновации</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Шаг 4: Цвет и пожелания -->
+        <div class="quiz-step" data-step="4">
+          <h3 data-i18n="step4Title">4. Цвета и особые пожелания</h3>
+          <p class="step-desc" data-i18n="step4Desc">Выберите предпочтительную гамму или доверьтесь вкусу нейросети.</p>
+          <div class="color-pills" id="colorGrid">
+            <button type="button" class="color-pill selected" data-value="" data-i18n="colorAuto">🎨 На усмотрение ИИ</button>
+            <button type="button" class="color-pill" data-value="тёплые терракотовые, кофейные и янтарные тона" data-i18n="colorWarm">☀️ Тёплые и уютные</button>
+            <button type="button" class="color-pill" data-value="глубокий синий, бирюзовый и графитовый" data-i18n="colorTrust">🌊 Надёжные сине-бирюзовые</button>
+            <button type="button" class="color-pill" data-value="чёрный, белый и золотой акцент" data-i18n="colorLux">🖤 Чёрно-золотой люкс</button>
+            <button type="button" class="color-pill" data-value="изумрудный, оливковый и природный зелёный" data-i18n="colorEco">🌿 Природные зелёные</button>
+          </div>
+          <div class="input-group" style="margin-top: 18px;">
+            <label for="bizWishes" data-i18n="labelWishes">Пожелания к символу (необязательно)</label>
+            <input id="bizWishes" type="text" placeholder="Например: обыграть силуэт гор, зерно кофе или первую букву" maxlength="100">
+          </div>
+        </div>
+        <!-- Шаг 5: Размер и формат -->
+        <div class="quiz-step" data-step="5">
+          <h3 data-i18n="step5Title">5. Размер и формат логотипа</h3>
+          <p class="step-desc" data-i18n="step5Desc">Выберите пропорции и разрешение файла для скачивания.</p>
+          <div class="option-grid cols-2" id="sizeGrid">
+            <button type="button" class="option-tile selected" data-value="square">
+              <span class="tile-icon">⬛</span>
+              <span class="tile-title" data-i18n="sizeSquare">Квадрат 1:1 (1200×1200 px)</span>
+              <span class="tile-sub" data-i18n="sizeSquareDesc">Для Instagram, аватарок и упаковки</span>
+            </button>
+            <button type="button" class="option-tile" data-value="horizontal">
+              <span class="tile-icon">▭</span>
+              <span class="tile-title" data-i18n="sizeHoriz">Горизонтальный 16:9 (1600×900 px)</span>
+              <span class="tile-sub" data-i18n="sizeHorizDesc">Для шапки сайта, вывески и бланков</span>
+            </button>
+            <button type="button" class="option-tile" data-value="vertical">
+              <span class="tile-icon">▯</span>
+              <span class="tile-title" data-i18n="sizeVert">Вертикальный 4:5 (1080×1350 px)</span>
+              <span class="tile-sub" data-i18n="sizeVertDesc">Для визиток, этикеток и постеров</span>
+            </button>
+            <button type="button" class="option-tile" data-value="icon">
+              <span class="tile-icon">🔹</span>
+              <span class="tile-title" data-i18n="sizeIcon">Компактный знак (512×512 px)</span>
+              <span class="tile-sub" data-i18n="sizeIconDesc">Для иконки приложения и фавикона</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Навигация квиза -->
+        <div class="quiz-nav">
+          <button type="button" class="btn btn-ghost" id="prevStepBtn" style="visibility: hidden;" data-i18n="btnBack">← Назад</button>
+          <button type="button" class="btn" id="nextStepBtn" data-i18n="btnNext">Далее →</button>
+          <button type="submit" class="btn" id="submitQuizBtn" style="display: none;" data-i18n="btnGenerate">✨ Сгенерировать 4 концепта</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Состояние загрузки -->
+    <div class="loader-box" id="loader" style="display: none;">
+      <div class="spinner"></div>
+      <p id="loaderText" data-i18n="loadingText">ИИ-дизайнер разрабатывает концепции и подбирает типографику...</p>
+    </div>
+
+    <!-- Результаты генерации (карточки с объяснением концепции, PNG/SVG, Избранным и кнопкой мокапа) -->
+    <div class="results-grid" id="results"></div>
+  </section>
+
+  <!-- Раздел Мокапов (живая примерка выбранного логотипа) -->
+  <section class="mockups-section" id="mockups">
+    <div class="section-head">
+      <h2 data-i18n="mockupsHeading">Примерка на реальных носителях</h2>
+      <p data-i18n="mockupsSubheading">Нажмите «На мокапах» на любом созданном логотипе (или выберите пример ниже), чтобы увидеть его в жизни.</p>
+    </div>
+
+    <div class="mockup-stage">
+      <!-- 1. Визитная карточка -->
+      <div class="mockup-item mockup-card-scene">
+        <div class="biz-card">
+          <div class="biz-card-logo" id="mockupSlot1"></div>
+          <div class="biz-card-lines">
+            <span></span><span></span>
+          </div>
+        </div>
+        <div class="mockup-caption" data-i18n="mockupCard">Фирменная визитка</div>
+      </div>
+
+      <!-- 2. Стаканчик / Упаковка -->
+      <div class="mockup-item mockup-cup-scene">
+        <div class="coffee-cup">
+          <div class="cup-lid"></div>
+          <div class="cup-body">
+            <div class="cup-sleeve">
+              <div class="cup-logo" id="mockupSlot2"></div>
+            </div>
+          </div>
+        </div>
+        <div class="mockup-caption" data-i18n="mockupMerch">Упаковка и мерч</div>
+      </div>
+
+      <!-- 3. Вывеска / Мобильное приложение -->
+      <div class="mockup-item mockup-app-scene">
+        <div class="phone-frame">
+          <div class="phone-notch"></div>
+          <div class="app-icon-box" id="mockupSlot3"></div>
+          <div class="app-title" id="mockupBrandLabel">LogoAI</div>
+          <div class="app-btn-preview"></div>
+        </div>
+        <div class="mockup-caption" data-i18n="mockupDigital">Иконка приложения и соцсети</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Раздел «Тарифы» -->
+  <section class="pricing-section" id="pricing">
+    <div class="section-head">
+      <h2 data-i18n="pricingHeading">Прозрачные тарифы</h2>
+      <p data-i18n="pricingSubheading">Начните бесплатно и скачайте готовые файлы для печати и соцсетей, когда выберите лучший вариант.</p>
+    </div>
+
+    <div class="pricing-grid">
+      <!-- Тариф 1 -->
+      <div class="price-card">
+        <div class="plan-name" data-i18n="plan1Name">Старт</div>
+        <div class="plan-price">0 ₸ <span data-i18n="planForever">/ навсегда</span></div>
+        <p class="plan-desc" data-i18n="plan1Desc">Чтобы протестировать идеи и посмотреть логотип на мокапах.</p>
+        <ul class="plan-features">
+          <li data-i18n="plan1F1">✓ До 3 генераций в день</li>
+          <li data-i18n="plan1F2">✓ Обоснование концепции от ИИ</li>
+          <li data-i18n="plan1F3">✓ Предпросмотр на 3 мокапах</li>
+          <li data-i18n="plan1F4">✓ Скачивание PNG (стандарт)</li>
+        </ul>
+        <a href="#generator" class="btn btn-ghost full-width" data-i18n="plan1Btn">Попробовать бесплатно</a>
+      </div>
+
+      <!-- Тариф 2 (Популярный) -->
+      <div class="price-card featured">
+        <div class="popular-badge" data-i18n="planPopular">Хит продаж</div>
+        <div class="plan-name" data-i18n="plan2Name">Бизнес</div>
+        <div class="plan-price">4 990 ₸ <span data-i18n="planOnce">/ разово</span></div>
+        <p class="plan-desc" data-i18n="plan2Desc">Всё необходимое для запуска бренда, вывески, сайта и соцсетей.</p>
+        <ul class="plan-features">
+          <li data-i18n="plan2F1">✓ Безлимитные генерации концептов</li>
+          <li data-i18n="plan2F2">✓ Исходный векторный файл SVG</li>
+          <li data-i18n="plan2F3">✓ High-Res PNG (2000×2000 px)</li>
+          <li data-i18n="plan2F4">✓ Полные коммерческие права</li>
+        </ul>
+        <button type="button" class="btn full-width select-plan-btn" data-plan="Бизнес" data-i18n="plan2Btn">Выбрать Бизнес</button>
+      </div>
+
+      <!-- Тариф 3 -->
+      <div class="price-card">
+        <div class="plan-name" data-i18n="plan3Name">Бренд-кит</div>
+        <div class="plan-price">12 900 ₸ <span data-i18n="planOnce">/ разово</span></div>
+        <p class="plan-desc" data-i18n="plan3Desc">Для компаний, которым нужен полноценный набор носителей и гайдлайн.</p>
+        <ul class="plan-features">
+          <li data-i18n="plan3F1">✓ Всё из тарифа «Бизнес»</li>
+          <li data-i18n="plan3F2">✓ Инверсия (светлая и тёмная версии)</li>
+          <li data-i18n="plan3F3">✓ Шаблоны для Instagram и визиток</li>
+          <li data-i18n="plan3F4">✓ PDF-паспорт цветов и шрифтов</li>
+        </ul>
+        <button type="button" class="btn btn-ghost full-width select-plan-btn" data-plan="Бренд-кит" data-i18n="plan3Btn">Выбрать Бренд-кит</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Выдвижная панель «Избранное» -->
+  <div class="drawer-backdrop" id="favBackdrop"></div>
+  <aside class="fav-drawer" id="favDrawer" aria-hidden="true">
+    <div class="drawer-header">
+      <h3 data-i18n="favDrawerTitle">Избранные логотипы</h3>
+      <button type="button" class="close-drawer" id="closeFavBtn">✕</button>
+    </div>
+    <div class="drawer-body" id="favList">
+      <!-- Сюда рендерятся сохранённые логотипы -->
+    </div>
+  </aside>
+
+  <footer>
+    <p>© 2026 LogoAI — <span data-i18n="footerTag">Создано с помощью искусственного интеллекта</span></p>
+  </footer>
+
+  <script src="script.js"></script>
+  <!-- Модальное окно оплаты (демо-макет) -->
+<div id="paymentModal" class="pay-modal" style="display: none;">
+  <div class="pay-modal-box">
+    <button type="button" class="pay-close" onclick="closePaymentModal()">✕</button>
+    <div id="payFormState">
+      <span class="pay-badge">Безопасная оплата • Демо-макет</span>
+      <h3 id="payPlanTitle">Тариф «Бизнес»</h3>
+      <p class="pay-price" id="payPlanPrice">4 990 ₸</p>
+
+      <form id="demoPayForm" onsubmit="submitDemoPayment(event)">
+        <label class="pay-label">Номер карты</label>
+        <input type="text" id="cardNumber" class="pay-input" placeholder="0000 0000 0000 0000" maxlength="19" required>
+
+        <div class="pay-row">
+          <div>
+            <label class="pay-label">Срок действия</label>
+            <input type="text" id="cardExpiry" class="pay-input" placeholder="ММ/ГГ" maxlength="5" required>
+          </div>
+          <div>
+            <label class="pay-label">CVC / CVV</label>
+            <input type="password" id="cardCvc" class="pay-input" placeholder="•••" maxlength="3" required>
+          </div>
+        </div>
+
+        <button type="submit" class="pay-submit-btn">Оплатить</button>
+      </form>
+    </div>
+
+    <div id="paySuccessState" style="display: none; text-align: center; padding: 20px 0;">
+      <div style="font-size: 48px; margin-bottom: 12px;">✅</div>
+      <h3>Тариф активирован!</h3>
+      <p style="color: #a0a5c0; margin: 10px 0 20px;">Это учебный макет оплаты. Все функции выбранного тарифа разблокированы.</p>
+      <button type="button" class="pay-submit-btn" onclick="closePaymentModal()">Продолжить</button>
+    </div>
+  </div>
+</div>
+</body>
+</html>
