@@ -66,7 +66,48 @@ const translations = {
     favEmpty: "Вы пока не добавили ни одного логотипа. Нажмите ♥ на понравившемся варианте!",
     removeBtn: "Удалить",
     footerTag: "Создано с помощью искусственного интеллекта",
-    alertEnterName: "Пишите сюда ответ..."
+    alertEnterName: "Пишите сюда ответ...",
+    navPricing: "Тарифы",
+    aiMockupTitle: "✨ ИИ-примерка в любой обстановке",
+    aiMockupDesc: "Напишите, на каком объекте показать выбранный логотип — нейросеть создаст фотореалистичный мокап.",
+    aiMockupPlaceholder: "Например: на чёрной хлопковой футболке, на фасаде здания или на экране смартфона в Instagram",
+    aiMockupBtn: "🎨 Сгенерировать ИИ-мокап",
+    aiMockupLoading: "Нейросеть FLUX создаёт фотореалистичный мокап...",
+    pricingHeading: "Прозрачные тарифы",
+    pricingSubheading: "Начните бесплатно и скачайте готовые файлы для печати и соцсетей, когда выберите лучший вариант.",
+    plan1Name: "Старт",
+    planForever: "/ навсегда",
+    plan1Desc: "Чтобы протестировать идеи и посмотреть логотип на мокапах.",
+    plan1F1: "✓ До 3 генераций в день",
+    plan1F2: "✓ Обоснование концепции от ИИ",
+    plan1F3: "✓ Предпросмотр на 3 мокапах",
+    plan1F4: "✓ Скачивание PNG (стандарт)",
+    plan1Btn: "Попробовать бесплатно",
+    planPopular: "Хит продаж",
+    plan2Name: "Бизнес",
+    planOnce: "/ разово",
+    plan2Desc: "Всё необходимое для запуска бренда, вывески, сайта и соцсетей.",
+    plan2F1: "✓ Безлимитные генерации концептов",
+    plan2F2: "✓ Исходный векторный файл SVG",
+    plan2F3: "✓ High-Res PNG (2000×2000 px)",
+    plan2F4: "✓ Полные коммерческие права",
+    plan2Btn: "Выбрать Бизнес",
+    plan3Name: "Бренд-кит",
+    plan3Desc: "Для компаний, которым нужен полноценный набор носителей и гайдлайн.",
+    plan3F1: "✓ Всё из тарифа «Бизнес»",
+    plan3F2: "✓ Инверсия (светлая и тёмная версии)",
+    plan3F3: "✓ Шаблоны для Instagram и визиток",
+    plan3F4: "✓ PDF-паспорт цветов и шрифтов",
+    plan3Btn: "Выбрать Бренд-кит",
+    authBtnLogin: "Войти",
+    authBtnLogout: "Выйти",
+    authTabLogin: "Вход",
+    authTabReg: "Регистрация",
+    authTitleLogin: "Вход в аккаунт",
+    authTitleReg: "Создать аккаунт",
+    authBtnReg: "Зарегистрироваться",
+    authNamePlaceholder: "Ваше имя",
+    authPassPlaceholder: "Пароль (минимум 4 символа)",
   },
 
   kk: {
@@ -135,7 +176,48 @@ const translations = {
     favEmpty: "Сіз әлі бірде-бір логотип қоспадыңыз. Ұнаған нұсқадағы ♥ белгісін басыңыз!",
     removeBtn: "Жою",
     footerTag: "Жасанды интеллект көмегімен жасалған",
-    alertEnterName: "Жауапты осында жазыңыз..."
+    alertEnterName: "Жауапты осында жазыңыз...",
+    navPricing: "Тарифтер",
+    aiMockupTitle: "✨ Кез келген ортада ЖИ-сынап көру",
+    aiMockupDesc: "Таңдалған логотипті қай нысанда көрсету керектігін жазыңыз — нейрожелі фотореалистік мокап жасайды.",
+    aiMockupPlaceholder: "Мысалы: қара мақта футболкада, ғимарат қасбетінде немесе Instagram профилінде",
+    aiMockupBtn: "🎨 ЖИ-мокап жасау",
+    aiMockupLoading: "FLUX нейрожелісі фотореалистік мокап жасауда...",
+    pricingHeading: "Ашық тарифтер",
+    pricingSubheading: "Тегін бастаңыз және ең жақсы нұсқаны таңдаған кезде баспа мен әлеуметтік желілерге дайын файлдарды жүктеп алыңыз.",
+    plan1Name: "Старт",
+    planForever: "/ мәңгілікке",
+    plan1Desc: "Идеяларды сынап көру және логотипті мокаптарда көру үшін.",
+    plan1F1: "✓ Күніне 3 генерацияға дейін",
+    plan1F2: "✓ ЖИ-ден тұжырымдама негіздемесі",
+    plan1F3: "✓ 3 мокапта алдын ала қарау",
+    plan1F4: "✓ PNG жүктеу (стандарт)",
+    plan1Btn: "Тегін сынап көру",
+    planPopular: "Хит сатылым",
+    plan2Name: "Бизнес",
+    planOnce: "/ бір рет",
+    plan2Desc: "Брендті, маңдайшаны, сайтты және әлеуметтік желілерді іске қосуға қажеттінің бәрі.",
+    plan2F1: "✓ Концепттерді шексіз генерациялау",
+    plan2F2: "✓ Бастапқы векторлық SVG файлы",
+    plan2F3: "✓ High-Res PNG (2000×2000 px)",
+    plan2F4: "✓ Толық коммерциялық құқықтар",
+    plan2Btn: "Бизнесті таңдау",
+    plan3Name: "Бренд-кит",
+    plan3Desc: "Тасымалдаушылар мен гайдлайнның толық жиынтығы қажет компаниялар үшін.",
+    plan3F1: "✓ «Бизнес» тарифіндегі барлық мүмкіндік",
+    plan3F2: "✓ Инверсия (ашық және қараңғы нұсқалар)",
+    plan3F3: "✓ Instagram мен визиткаларға арналған үлгілер",
+    plan3F4: "✓ Түстер мен қаріптердің PDF-паспорты",
+    plan3Btn: "Бренд-китті таңдау",
+    authBtnLogin: "Кіру",
+    authBtnLogout: "Шығу",
+    authTabLogin: "Кіру",
+    authTabReg: "Тіркелу",
+    authTitleLogin: "Аккаунтқа кіру",
+    authTitleReg: "Аккаунт құру",
+    authBtnReg: "Тіркелу",
+    authNamePlaceholder: "Сіздің атыңыз",
+    authPassPlaceholder: "Құпиясөз (кемінде 4 таңба)",
   },
 
   en: {
@@ -204,7 +286,48 @@ const translations = {
     favEmpty: "No saved logos yet. Click the ♥ icon on any logo you like!",
     removeBtn: "Remove",
     footerTag: "Powered by Artificial Intelligence",
-    alertEnterName: "Write your answer here..."
+    alertEnterName: "Write your answer here...",
+    navPricing: "Pricing",
+    aiMockupTitle: "✨ AI Preview in Any Setting",
+    aiMockupDesc: "Describe where you want to showcase your selected logo — AI will generate a photorealistic mockup.",
+    aiMockupPlaceholder: "E.g.: on a black cotton t-shirt, on a building facade, or on an Instagram smartphone screen",
+    aiMockupBtn: "🎨 Generate AI Mockup",
+    aiMockupLoading: "FLUX AI is creating a photorealistic mockup...",
+    pricingHeading: "Transparent Pricing",
+    pricingSubheading: "Start for free and download print-ready and social media files once you pick the best option.",
+    plan1Name: "Starter",
+    planForever: "/ forever",
+    plan1Desc: "To test ideas and preview your logo on mockups.",
+    plan1F1: "✓ Up to 3 generations per day",
+    plan1F2: "✓ AI concept rationale",
+    plan1F3: "✓ Preview on 3 mockups",
+    plan1F4: "✓ Standard PNG download",
+    plan1Btn: "Try for Free",
+    planPopular: "Best Seller",
+    plan2Name: "Business",
+    planOnce: "/ one-time",
+    plan2Desc: "Everything you need to launch your brand, signage, website, and social media.",
+    plan2F1: "✓ Unlimited concept generations",
+    plan2F2: "✓ Source vector SVG file",
+    plan2F3: "✓ High-Res PNG (2000×2000 px)",
+    plan2F4: "✓ Full commercial rights",
+    plan2Btn: "Choose Business",
+    plan3Name: "Brand Kit",
+    plan3Desc: "For companies needing a complete set of brand assets and guidelines.",
+    plan3F1: "✓ Everything in Business plan",
+    plan3F2: "✓ Light & dark inverted versions",
+    plan3F3: "✓ Templates for Instagram & business cards",
+    plan3F4: "✓ PDF color & typography brandbook",
+    plan3Btn: "Choose Brand Kit",
+    authBtnLogin: "Log In",
+    authBtnLogout: "Log Out",
+    authTabLogin: "Log In",
+    authTabReg: "Sign Up",
+    authTitleLogin: "Log In to Account",
+    authTitleReg: "Create Account",
+    authBtnReg: "Sign Up",
+    authNamePlaceholder: "Your Name",
+    authPassPlaceholder: "Password (min 4 characters)",
   }
 };
 
@@ -248,6 +371,11 @@ function applyLanguage(lang) {
     const key = el.getAttribute("data-i18n-html");
     if (dict[key]) el.innerHTML = dict[key];
   });
+  
+  document.querySelectorAll("[data-i18n-placeholder]").forEach(el => {
+    const key = el.getAttribute("data-i18n-placeholder");
+    if (dict[key]) el.placeholder = dict[key];
+  });
 
   document.querySelectorAll(".lang-btn").forEach(btn => {
     btn.classList.toggle("active", btn.dataset.lang === currentLang);
@@ -255,6 +383,7 @@ function applyLanguage(lang) {
 
   updateStepUI();
   renderFavorites();
+  renderAuthHeader();
 
   if (lastGeneratedLogos.length > 0) {
     renderResultCards(lastGeneratedLogos, lastBrandName);
@@ -378,7 +507,10 @@ function renderMedia(item) {
   return (item && item.svg) ? item.svg : "";
 }
 
+let activeLogoForMockup = null;
+
 function applyToMockups(item) {
+  activeLogoForMockup = item;
   const html = typeof item === "string" ? item : renderMedia(item);
   document.getElementById("mockupSlot1").innerHTML = html;
   document.getElementById("mockupSlot2").innerHTML = html;
@@ -642,12 +774,13 @@ function renderResultCards(logos, name) {
       holder.style.transform = `scale(${currentScale})`;
     };
 
-    card.querySelector(".btn-png").onclick = () => downloadPNG(logo, name, quizState.size, currentScale);
-
     card.querySelector(".mockup-trigger").onclick = () => {
       applyToMockups(logo);
-      renderMockupSelector(logos);
-      document.getElementById("mockups").scrollIntoView({ behavior: "smooth" });
+      const studioEl = document.getElementById("aiMockupStudio");
+      if (studioEl) {
+        studioEl.scrollIntoView({ behavior: "smooth", block: "center" });
+        setTimeout(() => document.getElementById("customMockupPrompt")?.focus(), 500);
+      }
     };
 
     const favBtn = card.querySelector(".fav-star-btn");
@@ -668,7 +801,6 @@ function renderResultCards(logos, name) {
 
   if (logos[0]) {
     applyToMockups(logos[0]);
-    renderMockupSelector(logos);
   }
 }
 
@@ -708,7 +840,14 @@ document.getElementById("quizForm").addEventListener("submit", async e => {
     const data = await res.json();
     lastGeneratedLogos = data.logos || [];
   } catch (err) {
-    alert("Ошибка сервера: " + err.message);
+// Внутри catch (err) при генерации логотипов и мокапов:
+        const msg = String(err.message || "").toLowerCase();
+        if (msg.includes("limit") || msg.includes("quota") || msg.includes("429") || msg.includes("neuron") || msg.includes("exceeded") || msg.includes("rate")) {
+          showLimitModal();
+        } else {
+          // Для демонстрации на защите можно также открыть окно подписки при любой ошибке API, либо вывести сообщение:
+          showLimitModal();
+        }
     lastGeneratedLogos = generateLocalizedFallback(name, tagline, quizState.size);
   } finally {
     loaderEl.style.display = "none";
@@ -765,4 +904,142 @@ document.getElementById("cardCvc")?.addEventListener("input", (e) => {
   e.target.value = e.target.value.replace(/\D/g, "").slice(0, 3);
 });
 // Инициализация при загрузке
-applyLanguage(currentLang);
+
+document.getElementById("generateAiMockupBtn")?.addEventListener("click", async () => {
+  const promptInput = document.getElementById("customMockupPrompt");
+  if (!activeLogoForMockup || !activeLogoForMockup.image) {
+    alert("Сначала сгенерируйте логотип и нажмите на нём «На мокапах»!");
+    return;
+  }
+  if (!promptInput.value.trim()) {
+    promptInput.focus();
+    return;
+  }
+
+  const loader = document.getElementById("aiMockupLoader");
+  const resultBox = document.getElementById("aiMockupResult");
+  loader.style.display = "block";
+  resultBox.style.display = "none";
+
+  try {
+    const res = await fetch("/api/mockup", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        scenePrompt: promptInput.value.trim(),
+        brandName: lastBrandName,
+        industry: quizState.industry,
+        style: quizState.style,
+        wishes: document.getElementById("bizWishes")?.value.trim() || ""
+      })
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error);
+
+    document.getElementById("aiMockupImg").src = data.mockupImage;
+    resultBox.style.display = "block";
+  } catch (err) {
+    // Внутри catch (err) при генерации логотипов и мокапов:
+    const msg = String(err.message || "").toLowerCase();
+    if (msg.includes("limit") || msg.includes("quota") || msg.includes("429") || msg.includes("neuron") || msg.includes("exceeded") || msg.includes("rate")) {
+      showLimitModal();
+    } else {
+      // Для демонстрации на защите можно также открыть окно подписки при любой ошибке API, либо вывести сообщение:
+      showLimitModal();
+  }
+  } finally {
+    loader.style.display = "none";
+  }
+});
+function showLimitModal() {
+  document.getElementById("limitModal").style.display = "flex";
+}
+
+function goToPricingFromLimit() {
+  document.getElementById("limitModal").style.display = "none";
+  document.getElementById("pricing")?.scrollIntoView({ behavior: "smooth" });
+}
+
+////////////////////////////////////////////////////////////////////////////////////
+let authMode = "login";
+let currentUser = JSON.parse(localStorage.getItem("logoai_user") || "null");
+
+function renderAuthHeader() {
+  const area = document.getElementById("authArea");
+  if (!area) return;
+  const dict = translations[currentLang] || translations.ru;
+
+  if (currentUser) {
+    area.innerHTML = `
+      <span style="font-size:13px; color:var(--text); font-weight:600; padding:6px 12px; background:rgba(124,92,255,0.14); border:1px solid rgba(124,92,255,0.35); border-radius:999px;">👤 ${escapeHTML(currentUser.name)}</span>
+      <button type="button" class="btn btn-ghost btn-sm" onclick="logoutUser()">${dict.authBtnLogout}</button>
+    `;
+  } else {
+    area.innerHTML = `
+      <button type="button" class="btn btn-ghost btn-sm" onclick="openAuthModal('login')">${dict.authBtnLogin}</button>
+    `;
+  }
+}
+
+function openAuthModal(mode = "login") {
+  switchAuthTab(mode);
+  document.getElementById("authModal").style.display = "flex";
+}
+
+function closeAuthModal() {
+  document.getElementById("authModal").style.display = "none";
+}
+
+function switchAuthTab(mode) {
+  authMode = mode;
+  const isReg = mode === "register";
+  const dict = translations[currentLang] || translations.ru;
+
+  document.getElementById("authNameGroup").style.display = isReg ? "block" : "none";
+  document.getElementById("authName").required = isReg;
+  document.getElementById("authModalTitle").textContent = isReg ? dict.authTitleReg : dict.authTitleLogin;
+  document.getElementById("authSubmitBtn").textContent = isReg ? dict.authBtnReg : dict.authBtnLogin;
+  document.getElementById("authErrorMsg").style.display = "none";
+
+  document.getElementById("tabLoginBtn").className = isReg ? "btn btn-ghost" : "btn";
+  document.getElementById("tabRegBtn").className = isReg ? "btn" : "btn btn-ghost";
+}
+
+function logoutUser() {
+  currentUser = null;
+  localStorage.removeItem("logoai_user");
+  renderAuthHeader();
+}
+
+document.getElementById("authForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const errEl = document.getElementById("authErrorMsg");
+  errEl.style.display = "none";
+
+  const endpoint = authMode === "register" ? "/api/register" : "/api/login";
+  const payload = {
+    name: document.getElementById("authName").value.trim(),
+    email: document.getElementById("authEmail").value.trim(),
+    password: document.getElementById("authPassword").value
+  };
+
+  try {
+    const res = await fetch(endpoint, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || "Ошибка авторизации");
+
+    currentUser = data.user;
+    localStorage.setItem("logoai_user", JSON.stringify(currentUser));
+    renderAuthHeader();
+    closeAuthModal();
+  } catch (err) {
+    errEl.textContent = err.message;
+    errEl.style.display = "block";
+  }
+});
+
+renderAuthHeader();

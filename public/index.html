@@ -36,6 +36,10 @@
       </div>
 
       <a href="#generator" class="btn btn-sm" data-i18n="navStart">Создать</a>
+      <!-- Войти -->
+      <div id="authArea" style="display:flex; align-items:center; gap:10px;">
+        <button type="button" class="btn btn-ghost btn-sm" onclick="openAuthModal('login')" data-i18n="authBtnLogin">Войти</button>
+      </div>
     </div>
   </header>
 
@@ -212,7 +216,7 @@
     <div class="results-grid" id="results"></div>
   </section>
 
-  <!-- Раздел Мокапов (живая примерка выбранного логотипа) -->
+<!-- Раздел Мокапов (живая примерка выбранного логотипа) -->
   <section class="mockups-section" id="mockups">
     <div class="section-head">
       <h2 data-i18n="mockupsHeading">Примерка на реальных носителях</h2>
@@ -254,9 +258,29 @@
         </div>
         <div class="mockup-caption" data-i18n="mockupDigital">Иконка приложения и соцсети</div>
       </div>
+    </div> <!-- <--- ВОТ ЗДЕСЬ ЗАКРЫВАЕТСЯ .mockup-stage (3 карточки в ряд) -->
+
+    <!-- А НИЖЕ СТОИТ БОЛЬШАЯ РАМКА ИИ-ГЕНЕРАТОРА МОКАПОВ -->
+    <div class="quiz-card" id="aiMockupStudio" style="margin: 36px auto 0; max-width: 720px;">
+      <h3 style="margin-bottom: 8px;">✨ ИИ-примерка в любой обстановке</h3>
+      <p class="step-desc">Напишите, на каком объекте показать выбранный логотип — нейросеть создаст фотореалистичный мокап.</p>
+      
+      <div class="input-group">
+        <input id="customMockupPrompt" type="text" placeholder="Например: на чёрной хлопковой футболке, на фасаде здания или на экране смартфона в Instagram">
+      </div>
+      
+      <button type="button" class="btn full-width" id="generateAiMockupBtn">🎨 Сгенерировать ИИ-мокап</button>
+
+      <div id="aiMockupLoader" style="display:none; text-align:center; margin-top:24px;">
+        <div class="spinner"></div>
+        <p>Нейросеть FLUX создаёт фотореалистичный мокап...</p>
+      </div>
+
+      <div id="aiMockupResult" style="display:none; margin-top:24px; text-align:center;">
+        <img id="aiMockupImg" src="" alt="AI Mockup" style="width:100%; max-width:520px; border-radius:18px; border:1px solid var(--border); box-shadow: 0 16px 40px rgba(0,0,0,0.45);">
+      </div>
     </div>
   </section>
-
   <!-- Раздел «Тарифы» -->
   <section class="pricing-section" id="pricing">
     <div class="section-head">
@@ -322,46 +346,75 @@
     </div>
   </aside>
 
+    <!-- Модальное окно оплаты (демо-макет) -->
+  <div id="paymentModal" class="pay-modal" style="display: none;">
+    <div class="pay-modal-box">
+      <button type="button" class="pay-close" onclick="closePaymentModal()">✕</button>
+      <div id="payFormState">
+        <span class="pay-badge">Безопасная оплата • Демо-макет</span>
+        <h3 id="payPlanTitle">Тариф «Бизнес»</h3>
+        <p class="pay-price" id="payPlanPrice">4 990 ₸</p>
+
+        <form id="demoPayForm" onsubmit="submitDemoPayment(event)">
+          <label class="pay-label">Номер карты</label>
+          <input type="text" id="cardNumber" class="pay-input" placeholder="0000 0000 0000 0000" maxlength="19" required>
+
+          <div class="pay-row">
+            <div>
+              <label class="pay-label">Срок действия</label>
+              <input type="text" id="cardExpiry" class="pay-input" placeholder="ММ/ГГ" maxlength="5" required>
+            </div>
+            <div>
+              <label class="pay-label">CVC / CVV</label>
+              <input type="password" id="cardCvc" class="pay-input" placeholder="•••" maxlength="3" required>
+            </div>
+          </div>
+
+          <button type="submit" class="pay-submit-btn">Оплатить</button>
+        </form>
+      </div>
+
+      <div id="paySuccessState" style="display: none; text-align: center; padding: 20px 0;">
+        <div style="font-size: 48px; margin-bottom: 12px;">✅</div>
+        <h3>Тариф активирован!</h3>
+        <p style="color: #a0a5c0; margin: 10px 0 20px;">Это учебный макет оплаты. Все функции выбранного тарифа разблокированы.</p>
+        <button type="button" class="pay-submit-btn" onclick="closePaymentModal()">Продолжить</button>
+      </div>
+    </div>
+  </div>
+  <!-- Окно входа и регистрации -->
+  <div id="authModal" class="pay-modal" style="display: none;">
+    <div class="pay-modal-box" style="max-width: 400px; padding-top: 44px;">
+      <button type="button" class="pay-close" onclick="closeAuthModal()">✕</button>
+
+      <div style="display:flex; gap:8px; margin-bottom:20px; background:rgba(255,255,255,0.04); padding:5px; border-radius:14px; border:1px solid var(--border);">
+        <button type="button" id="tabLoginBtn" onclick="switchAuthTab('login')" class="btn" style="flex:1; padding:9px; font-size:13px;" data-i18n="authTabLogin">Вход</button>
+        <button type="button" id="tabRegBtn" onclick="switchAuthTab('register')" class="btn btn-ghost" style="flex:1; padding:9px; font-size:13px; border:none;" data-i18n="authTabReg">Регистрация</button>
+      </div>
+
+      <h3 id="authModalTitle" style="margin-bottom: 16px;" data-i18n="authTitleLogin">Вход в аккаунт</h3>
+
+      <form id="authForm">
+        <div class="input-group" id="authNameGroup" style="display:none; margin-bottom:12px;">
+          <input type="text" id="authName" data-i18n-placeholder="authNamePlaceholder" placeholder="Ваше имя">
+        </div>
+        <div class="input-group" style="margin-bottom:12px;">
+          <input type="email" id="authEmail" placeholder="Email" required>
+        </div>
+        <div class="input-group" style="margin-bottom:18px;">
+          <input type="password" id="authPassword" data-i18n-placeholder="authPassPlaceholder" placeholder="Пароль (минимум 4 символа)" required>
+        </div>
+        <p id="authErrorMsg" style="color:#ff6b81; font-size:13px; margin-bottom:12px; display:none;"></p>
+        <button type="submit" class="pay-submit-btn" id="authSubmitBtn" data-i18n="authBtnLogin">Войти</button>
+      </form>
+    </div>
+  </div>
+
   <footer>
     <p>© 2026 LogoAI — <span data-i18n="footerTag">Создано с помощью искусственного интеллекта</span></p>
   </footer>
 
   <script src="script.js"></script>
-  <!-- Модальное окно оплаты (демо-макет) -->
-<div id="paymentModal" class="pay-modal" style="display: none;">
-  <div class="pay-modal-box">
-    <button type="button" class="pay-close" onclick="closePaymentModal()">✕</button>
-    <div id="payFormState">
-      <span class="pay-badge">Безопасная оплата • Демо-макет</span>
-      <h3 id="payPlanTitle">Тариф «Бизнес»</h3>
-      <p class="pay-price" id="payPlanPrice">4 990 ₸</p>
 
-      <form id="demoPayForm" onsubmit="submitDemoPayment(event)">
-        <label class="pay-label">Номер карты</label>
-        <input type="text" id="cardNumber" class="pay-input" placeholder="0000 0000 0000 0000" maxlength="19" required>
-
-        <div class="pay-row">
-          <div>
-            <label class="pay-label">Срок действия</label>
-            <input type="text" id="cardExpiry" class="pay-input" placeholder="ММ/ГГ" maxlength="5" required>
-          </div>
-          <div>
-            <label class="pay-label">CVC / CVV</label>
-            <input type="password" id="cardCvc" class="pay-input" placeholder="•••" maxlength="3" required>
-          </div>
-        </div>
-
-        <button type="submit" class="pay-submit-btn">Оплатить</button>
-      </form>
-    </div>
-
-    <div id="paySuccessState" style="display: none; text-align: center; padding: 20px 0;">
-      <div style="font-size: 48px; margin-bottom: 12px;">✅</div>
-      <h3>Тариф активирован!</h3>
-      <p style="color: #a0a5c0; margin: 10px 0 20px;">Это учебный макет оплаты. Все функции выбранного тарифа разблокированы.</p>
-      <button type="button" class="pay-submit-btn" onclick="closePaymentModal()">Продолжить</button>
-    </div>
-  </div>
-</div>
 </body>
 </html>

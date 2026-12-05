@@ -1144,3 +1144,10 @@ input.input-error::placeholder {
   cursor: pointer;
   margin-top: 6px;
 }
+#authModal input:-webkit-autofill,
+#authModal input:-webkit-autofill:hover,
+#authModal input:-webkit-autofill:focus {
+  -webkit-text-fill-color: #f4f5fb;
+  -webkit-box-shadow: 0 0 0px 1000px #161829 inset;
+  transition: background-color 5000s ease-in-out 0s;
+}

@@ -2,7 +2,7 @@ require("dotenv").config();
 const express = require("express");
 
 const app = express();
-app.use(express.json());
+app.use(express.json({ limit: "25mb" }));
 app.use(express.static("public"));
 
 const CF_ACCOUNT_ID = process.env.CF_ACCOUNT_ID;
@@ -101,6 +101,15 @@ async function translateWishesToEn(text) {
     return text.trim();
   }
 }
+const path = require("path");
+
+// Раздаём стили, скрипты и картинки из папки public
+app.use(express.static(path.join(__dirname, "public")));
+
+// Отдаём главную страницу при открытии корня сайта "/"
+app.get("/", (req, res) => {
+  res.sendFile(path.join(__dirname, "public", "index.html"));
+});
 
 app.post("/api/generate", async (req, res) => {
   const { name, industry = "tech", style = "minimal", colorMood = "", wishes = "", lang = "ru" } = req.body;
@@ -173,6 +182,137 @@ app.post("/api/generate", async (req, res) => {
   } catch (err) {
     console.error("❌ Ошибка FLUX:", err.message);
     res.status(500).json({ error: err.message });
+  }
+});
+
+app.post("/api/mockup", async (req, res) => {
+  const {
+    scenePrompt = "",
+    brandName = "Brand",
+    industry = "tech",
+    style = "minimal",
+    wishes = ""
+  } = req.body;
+
+  if (!scenePrompt.trim()) {
+    return res.status(400).json({ error: "Опишите, где разместить логотип" });
+  }
+
+  try {
+    const enScene = await translateWishesToEn(scenePrompt);
+    const enWishes = await translateWishesToEn(wishes);
+    const ind = industryEn[industry] || "modern business";
+    const st = styleEn[style] || styleEn.minimal;
+    const symbolPart = enWishes ? `featuring ${enWishes},` : "";
+
+    const fullPrompt = `Commercial product photography mockup of a ${st} brand logo for "${brandName}" (${ind}), ${symbolPart} cleanly printed and displayed on ${enScene}, studio lighting, photorealistic, sharp focus, 8k, behance presentation`;
+
+    const url = `https://api.cloudflare.com/client/v4/accounts/${CF_ACCOUNT_ID}/ai/run/${CF_IMAGE_MODEL}`;
+
+    const r = await fetch(url, {
+      method: "POST",
+      headers: {
+        "Authorization": `Bearer ${CF_API_TOKEN}`,
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        prompt: fullPrompt,
+        steps: 4
+      })
+    });
+
+    const data = await r.json();
+    if (!r.ok || !data.success || !data.result?.image) {
+      throw new Error(data.errors?.[0]?.message || `HTTP ${r.status}`);
+    }
+
+    const resultBase64 = `data:image/png;base64,${data.result.image}`;
+    console.log(`✅ FLUX сгенерировал ИИ-мокап для "${brandName}" (${enScene})`);
+    res.json({ mockupImage: resultBase64 });
+  } catch (err) {
+    console.error("❌ Ошибка генерации мокапа:", err.message);
+    res.status(500).json({ error: err.message });
+  }
+});
+/////////////
+const crypto = require("crypto");
+const { Pool } = require("pg");
+
+const pool = new Pool({
+  connectionString: process.env.DATABASE_URL,
+  ssl: { rejectUnauthorized: false }
+});
+
+// Автоматическое создание таблицы пользователей при запуске сервера
+async function initDatabase() {
+  try {
+    await pool.query(`
+      CREATE TABLE IF NOT EXISTS users (
+        id SERIAL PRIMARY KEY,
+        name VARCHAR(100) NOT NULL,
+        email VARCHAR(150) UNIQUE NOT NULL,
+        password_hash VARCHAR(255) NOT NULL,
+        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+      );
+    `);
+    console.log("✅ База данных PostgreSQL подключена (таблица users готова)");
+  } catch (err) {
+    console.error("❌ Ошибка подключения к PostgreSQL:", err.message);
+  }
+}
+initDatabase();
+
+function hashPassword(password) {
+  return crypto.createHash("sha256").update(password).digest("hex");
+}
+
+// Регистрация нового пользователя в БД
+app.post("/api/register", async (req, res) => {
+  const { name, email, password } = req.body;
+  if (!name || !email || !password || password.length < 4) {
+    return res.status(400).json({ error: "Заполните имя, email и пароль (минимум 4 символа)" });
+  }
+
+  const cleanEmail = email.trim().toLowerCase();
+  const cleanName = name.trim();
+  const passwordHash = hashPassword(password);
+
+  try {
+    const result = await pool.query(
+      "INSERT INTO users (name, email, password_hash) VALUES ($1, $2, $3) RETURNING id, name, email",
+      [cleanName, cleanEmail, passwordHash]
+    );
+    res.json({ user: result.rows[0] });
+  } catch (err) {
+    // Код 23505 в PostgreSQL означает нарушение ограничения UNIQUE (email уже занят)
+    if (err.code === "23505") {
+      return res.status(400).json({ error: "Аккаунт с таким email уже существует" });
+    }
+    console.error("❌ Ошибка регистрации в БД:", err.message);
+    res.status(500).json({ error: "Ошибка сервера при регистрации" });
+  }
+});
+
+// Вход в аккаунт через БД
+app.post("/api/login", async (req, res) => {
+  const { email, password } = req.body;
+  const cleanEmail = (email || "").trim().toLowerCase();
+  const passwordHash = hashPassword(password || "");
+
+  try {
+    const result = await pool.query(
+      "SELECT id, name, email FROM users WHERE email = $1 AND password_hash = $2",
+      [cleanEmail, passwordHash]
+    );
+
+    if (result.rows.length === 0) {
+      return res.status(401).json({ error: "Неверный email или пароль" });
+    }
+
+    res.json({ user: result.rows[0] });
+  } catch (err) {
+    console.error("❌ Ошибка входа в БД:", err.message);
+    res.status(500).json({ error: "Ошибка сервера при входе" });
   }
 });
 
