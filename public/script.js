@@ -597,11 +597,104 @@ bindSelection("colorGrid", "colorMood", ".color-pill");
 bindSelection("sizeGrid", "size", ".option-tile");
 
 // ===== 6. Скачивание PNG в выбранном разрешении =====
-function downloadPNG(logoItem, brandName, sizeKey = quizState.size, scale = 1) {
-  const { w, h } = sizePresets[sizeKey] || sizePresets.square;
-  const img = new Image();
+// async function downloadPNG(logoItem, brandName = "logoai", sizeKey = quizState.size, scale = 1) {
+//   const { w, h } = (typeof sizePresets !== "undefined" && sizePresets[sizeKey])
+//     ? sizePresets[sizeKey]
+//     : { w: 1200, h: 1200 };
 
-  img.onload = () => {
+//   const src = typeof logoItem === "object" && logoItem !== null
+//     ? (logoItem.image || logoItem.imageUrl || logoItem.svg || "")
+//     : String(logoItem || "");
+
+//   if (!src) return;
+
+//   const safeName = String(brandName || "logoai").replace(/\s+/g, "-").toLowerCase();
+//   const filename = `${safeName}-${w}x${h}.png`;
+
+//   try {
+//     // 1. Если это base64-картинка (data:image/...)
+//     if (src.startsWith("data:image/")) {
+//       triggerDownload(src, filename);
+//       return;
+//     }
+
+//     // 2. Если это SVG-строка — рендерим на Canvas в нужном разрешении
+//     if (src.trim().startsWith("<svg")) {
+//       const svgBlob = new Blob([src], { type: "image/svg+xml;charset=utf-8" });
+//       const url = URL.createObjectURL(svgBlob);
+//       const img = new Image();
+
+//       img.onload = () => {
+//         const canvas = document.createElement("canvas");
+//         canvas.width = w;
+//         canvas.height = h;
+//         const ctx = canvas.getContext("2d");
+
+//         ctx.fillStyle = "#111322";
+//         ctx.fillRect(0, 0, w, h);
+
+//         const sw = w * scale;
+//         const sh = h * scale;
+//         ctx.drawImage(img, (w - sw) / 2, (h - sh) / 2, sw, sh);
+
+//         URL.revokeObjectURL(url);
+//         canvas.toBlob(pngBlob => {
+//           const pngUrl = URL.createObjectURL(pngBlob);
+//           triggerDownload(pngUrl, filename);
+//           setTimeout(() => URL.revokeObjectURL(pngUrl), 1000);
+//         }, "image/png");
+//       };
+
+//       img.src = url;
+//       return;
+//     }
+
+//     // 3. Если это обычная ссылка (http/https)
+//     const response = await fetch(src);
+//     const blob = await response.blob();
+//     const blobUrl = URL.createObjectURL(blob);
+//     triggerDownload(blobUrl, filename);
+//     setTimeout(() => URL.revokeObjectURL(blobUrl), 1000);
+//   } catch (err) {
+//     console.error("Ошибка скачивания PNG:", err);
+//     window.open(src, "_blank");
+//   }
+// }
+async function downloadPNG(logoItem, brandName = "logoai", sizeKey = quizState.size, scale = 1) {
+  const { w, h } = (typeof sizePresets !== "undefined" && sizePresets[sizeKey])
+    ? sizePresets[sizeKey]
+    : { w: 1200, h: 1200 };
+
+  const src = typeof logoItem === "object" && logoItem !== null
+    ? (logoItem.image || logoItem.imageUrl || logoItem.svg || "")
+    : String(logoItem || "");
+
+  if (!src) return;
+
+  const safeName = String(brandName || "logoai").trim().replace(/\s+/g, "-").toLowerCase();
+  const filename = `${safeName}-${w}x${h}.png`;
+
+  try {
+    const img = new Image();
+    img.crossOrigin = "anonymous";
+
+    const imageLoaded = new Promise((resolve, reject) => {
+      img.onload = resolve;
+      img.onerror = reject;
+    });
+
+    let revokeUrl = null;
+
+    if (src.trim().startsWith("<svg")) {
+      const svgBlob = new Blob([src], { type: "image/svg+xml;charset=utf-8" });
+      revokeUrl = URL.createObjectURL(svgBlob);
+      img.src = revokeUrl;
+    } else {
+      img.src = src;
+    }
+
+    await imageLoaded;
+
     const canvas = document.createElement("canvas");
     canvas.width = w;
     canvas.height = h;
@@ -614,22 +707,42 @@ function downloadPNG(logoItem, brandName, sizeKey = quizState.size, scale = 1) {
     const sh = h * scale;
     ctx.drawImage(img, (w - sw) / 2, (h - sh) / 2, sw, sh);
 
-    canvas.toBlob(pngBlob => {
+    if (revokeUrl) URL.revokeObjectURL(revokeUrl);
+
+    canvas.toBlob((pngBlob) => {
+      if (!pngBlob) return;
       const pngUrl = URL.createObjectURL(pngBlob);
       const a = document.createElement("a");
       a.href = pngUrl;
-      a.download = `${brandName.replace(/\s+/g, "-").toLowerCase()}-${w}x${h}.png`;
+      a.download = filename;
+      document.body.appendChild(a);
       a.click();
-      URL.revokeObjectURL(pngUrl);
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(pngUrl), 1000);
     }, "image/png");
-  };
-
-  if (logoItem.image) {
-    img.src = logoItem.image;
-  } else {
-    const svgBlob = new Blob([logoItem.svg], { type: "image/svg+xml;charset=utf-8" });
-    img.src = URL.createObjectURL(svgBlob);
+  } catch (err) {
+    console.error("Ошибка скачивания PNG:", err);
+    if (src.startsWith("data:image/")) {
+      const a = document.createElement("a");
+      a.href = src;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    } else {
+      window.open(src, "_blank");
+    }
   }
+}
+
+
+function triggerDownload(url, filename) {
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = filename;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
 }
 
 // ===== 7. Избранное =====
@@ -763,6 +876,9 @@ function renderResultCards(logos, name) {
         <button type="button" class="action-btn mockup-trigger">${dict.tryMockup}</button>
       </div>
     `;
+    card.querySelector(".btn-png").onclick = () => {
+      downloadPNG(logo, name, quizState.size, currentScale);
+    };
 
     const holder = card.querySelector(".svg-holder");
     const slider = card.querySelector(".size-slider");
